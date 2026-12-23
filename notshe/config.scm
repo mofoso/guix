@@ -1,10 +1,16 @@
 (use-modules (gnu)
-             (gnu system nss))
+             (gnu system nss)
+             (nongnu packages linux)
+             (nongnu system linux-initrd))
 
 (use-service-modules desktop networking ssh sound linux)
 (use-package-modules)
 
 (operating-system
+  (kernel linux)
+  (initrd microcode-initrd)
+  (firmware (list linux-firmware))
+
   (host-name "noteshe")
   (timezone "America/Konoha")
   (locale "pt_BR.utf8")
